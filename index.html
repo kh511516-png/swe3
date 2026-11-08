@@ -3,66 +3,6 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>نظام إدارة الفعاليات - الصفحة الرئيسية</title>
-    <style>
-        body {
-            font-family: Tahoma, sans-serif;
-            margin: 0;
-            padding: 0;
-            background-color: #f4f7f6;
-            color: #333;
-        }
-        header {
-            background-color: #2c3e50;
-            color: white;
-            padding: 20px;
-            text-align: center;
-        }
-        .container {
-            padding: 20px;
-            max-width: 1000px;
-            margin: auto;
-        }
-        .card {
-            background: white;
-            padding: 20px;
-            margin-bottom: 15px;
-            border-radius: 8px;
-            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
-        }
-        h2 {
-            color: #2c3e50;
-        }
-    </style>
-</head>
-<body>
-
-    <header>
-        <h1>منصة إدارة الفعاليات والمؤتمرات</h1>
-    </header>
-
-    <div class="container">
-        <div class="card">
-            <h2>مرحباً بك في لوحة التحكم</h2>
-            <p>من هنا يمكنك إدارة الفعاليات القادمة، متابعة الحضور، وتحديث التفاصيل بكل سهولة.</p>
-        </div>
-
-        <div class="card">
-            <h2>الفعاليات القادمة</h2>
-            <ul>
-                <li>فعالية التقنية والذكاء الاصطناعي - قريباً</li>
-                <li>ورشة عمل تطوير الويب - الأسبوع القادم</li>
-            </ul>
-        </div>
-    </div>
-
-</body>
-</html>
-<!DOCTYPE html>
-<html lang="ar" dir="rtl">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>نظام إدارة الفعاليات - لوحة التحكم</title>
     <!-- استيراد خط أنيق من Google Fonts -->
     <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&display=swap" rel="stylesheet">
@@ -209,15 +149,15 @@
             <div class="stats-grid">
                 <div class="stat-card">
                     <h3>إجمالي الفعاليات</h3>
-                    <div class="number">12</div>
+                    <div class="number"id="totalEvents">0</div>
                 </div>
                 <div class="stat-card" style="border-color: #10b981;">
                     <h3>الحضور المسجلون</h3>
-                    <div class="number">348</div>
+                    <div class="number"id="totalAttendees">0</div>
                 </div>
                 <div class="stat-card" style="border-color: #f59e0b;">
                     <h3>الفعاليات القادمة</h3>
-                    <div class="number">4</div>
+                    <div class="number" id="upcomingEvents">o</div>
                 </div>
             </div>
 
