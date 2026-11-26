@@ -3,66 +3,6 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>نظام إدارة الفعاليات - الصفحة الرئيسية</title>
-    <style>
-        body {
-            font-family: Tahoma, sans-serif;
-            margin: 0;
-            padding: 0;
-            background-color: #f4f7f6;
-            color: #333;
-        }
-        header {
-            background-color: #2c3e50;
-            color: white;
-            padding: 20px;
-            text-align: center;
-        }
-        .container {
-            padding: 20px;
-            max-width: 1000px;
-            margin: auto;
-        }
-        .card {
-            background: white;
-            padding: 20px;
-            margin-bottom: 15px;
-            border-radius: 8px;
-            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
-        }
-        h2 {
-            color: #2c3e50;
-        }
-    </style>
-</head>
-<body>
-
-    <header>
-        <h1>منصة إدارة الفعاليات والمؤتمرات</h1>
-    </header>
-
-    <div class="container">
-        <div class="card">
-            <h2>مرحباً بك في لوحة التحكم</h2>
-            <p>من هنا يمكنك إدارة الفعاليات القادمة، متابعة الحضور، وتحديث التفاصيل بكل سهولة.</p>
-        </div>
-
-        <div class="card">
-            <h2>الفعاليات القادمة</h2>
-            <ul>
-                <li>فعالية التقنية والذكاء الاصطناعي - قريباً</li>
-                <li>ورشة عمل تطوير الويب - الأسبوع القادم</li>
-            </ul>
-        </div>
-    </div>
-
-</body>
-</html>
-<!DOCTYPE html>
-<html lang="ar" dir="rtl">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>نظام إدارة الفعاليات - لوحة التحكم</title>
     <!-- استيراد خط أنيق من Google Fonts -->
     <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&display=swap" rel="stylesheet">
@@ -189,14 +129,15 @@
 <body>
 
     <!-- القائمة الجانبية -->
-    <sidebar>
-        <h2>إدارة الفعاليات</h2>
-        <a href="#" class="active">لوحة التحكم</a>
-        <a href="#">الفعاليات</a>
-        <a href="#">المشاركون</a>
-        <a href="#">الإحصائيات</a>
-        <a href="#">الإعدادات</a>
-    </sidebar>
+<sidebar>
+    <h2>إدارة الفعاليات</h2>
+
+    <a href="#dashboardSection" class="active">لوحة التحكم</a>
+    <a href="#eventsSection">الفعاليات</a>
+    <a href="#participantsSection">المشاركون</a>
+    <a href="#statsSection">الإحصائيات</a>
+    <a href="#settingsSection">الإعدادات</a>
+</sidebar>
 
     <!-- المحتوى الرئيسي -->
     <div class="main-content">
@@ -206,51 +147,113 @@
         </header>
         <div class="container">
             <!-- بطاقات سريعة -->
-            <div class="stats-grid">
+            <div class="stats-grid"
+            id="statsSection">
                 <div class="stat-card">
                     <h3>إجمالي الفعاليات</h3>
-                    <div class="number">12</div>
+                    <div class="number"
+                    id="totalEvents">0</div>
                 </div>
                 <div class="stat-card" style="border-color: #10b981;">
                     <h3>الحضور المسجلون</h3>
-                    <div class="number">348</div>
+                    <div class="number"
+                    id="totalParticipants">0</div>
                 </div>
                 <div class="stat-card" style="border-color: #f59e0b;">
                     <h3>الفعاليات القادمة</h3>
-                    <div class="number">4</div>
+                    <div class="number"
+                    id="upcomingEvents">0</div>
                 </div>
             </div>
 
             <!-- جدول الفعاليات النشطة -->
-            <div class="content-section">
-                <h3>أحدث الفعاليات القادمة</h3>
-                <table>
-                    <thead>
-                        <tr>
-                            <th>اسم الفعالية</th>
-                            <th>التاريخ</th>
-                            <th>المكان</th>
-                            <th>الحالة</th>
-                        </tr>
-                    </thead>
-                    <tbody>
-                        <tr>
-                            <td>ملتقى الابتكار التقني</td>
-                            <td>2026-05-15</td>
-                            <td>مركز المؤتمرات الرئيسي</td>
-                            <td><span class="badge">مؤكدة</span></td>
-                        </tr>
-                        <tr>
-                            <td>ورشة عمل إدارة المشاريع الرشيقة</td>
-                            <td>2026-05-22</td>
-                            <td>قاعة التدريب أ</td>
-                            <td><span class="badge">مفتوح التسجيل</span></td>
-                        </tr>
-                    </tbody>
-                </table>
-            </div>
-        </div>
+            <div class="content-section" id="eventsSection">
+
+    <h3>إضافة فعالية جديدة</h3>
+
+    <div class="event-form">
+        <input type="text" id="eventTitle"
+               placeholder="اسم الفعالية">
+
+        <input type="date" id="eventDate">
+
+        <input type="text" id="eventLocation"
+               placeholder="مكان الفعالية">
+
+        <select id="eventStatus">
+            <option value="قادمة">قادمة</option>
+            <option value="جارية">جارية</option>
+            <option value="منتهية">منتهية</option>
+        </select>
+
+        <button type="button" id="addEventButton">
+            إضافة الفعالية
+        </button>
     </div>
 
+    <h3>أحدث الفعاليات القادمة</h3>
+
+    <table>
+        <thead>
+            <tr>
+                <th>اسم الفعالية</th>
+                <th>التاريخ</th>
+                <th>المكان</th>
+                <th>الحالة</th>
+                <th>الإجراءات</th>
+            </tr>
+        </thead>
+
+        <tbody id="eventsTableBody">
+        </tbody>
+    </table>
+
+</div>
+
+            <!-- قسم المشاركين -->
+<div class="content-section" id="participantsSection">
+
+    <h3>تسجيل مشارك جديد</h3>
+
+    <div class="participant-form">
+
+        <input
+            type="text"
+            id="participantName"
+            placeholder="اسم المشارك">
+
+        <input
+            type="email"
+            id="participantEmail"
+            placeholder="البريد الإلكتروني">
+
+        <select id="participantEvent">
+            <option value="">اختر الفعالية</option>
+        </select>
+
+        <button type="button" id="addParticipantButton">
+            تسجيل المشارك
+        </button>
+
+    </div>
+
+    <h3>المشاركون المسجلون</h3>
+
+    <table>
+        <thead>
+            <tr>
+                <th>اسم المشارك</th>
+                <th>البريد الإلكتروني</th>
+                <th>الفعالية</th>
+            </tr>
+        </thead>
+
+        <tbody id="participantsTableBody">
+        </tbody>
+    </table>
+
+</div>
+
+<script src="app.js"></script>
 </body>
 </html>
