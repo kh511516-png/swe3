@@ -1,0 +1,14 @@
+services:
+  app:
+    build: .
+    container_name: events-app
+    ports:
+      - "3000:3000"
+    environment:
+      DB_PATH: /app/data/events.db
+    volumes:
+      - events_data:/app/data
+    restart: unless-stopped
+
+volumes:
+  events_data:

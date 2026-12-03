@@ -2,7 +2,7 @@ const Database = require('better-sqlite3');
 const path = require('path');
 
 // إنشاء قاعدة البيانات
-const db = new Database(path.join(__dirname, 'events.db'));
+const db = new Database(process.env.DB_PATH || path.join(__dirname, 'events.db'));
 
 // إنشاء جدول الفعاليات
 db.prepare(`
